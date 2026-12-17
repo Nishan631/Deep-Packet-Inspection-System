@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Run CTest
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Smoke test CLI
+        shell: bash
+        run: |
+          if [ -f build/Release/dpi_engine.exe ]; then
+            ./build/Release/dpi_engine.exe test_dpi.pcap ci_filtered.pcap --block-app YouTube --block-ip 192.168.1.50
+          else
+            ./build/dpi_engine test_dpi.pcap ci_filtered.pcap --block-app YouTube --block-ip 192.168.1.50
+          fi
+          rm -f ci_filtered.pcap
