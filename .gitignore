@@ -1,0 +1,18 @@
+# Local CMake and compiler output
+/build/
+/tools/cmake/
+/tools/ninja/
+*.exe
+*.pdb
+*.ilk
+
+# Generated validation and benchmark artifacts
+benchmark_*.pcap
+*_filtered.pcap
+*_validate.pcap
+check*.pcap
+current*.pcap
+debug.pcap
+trace*.pcap
+gdb*.pcap
+*.log
