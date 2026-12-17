@@ -34,7 +34,4 @@ target_link_libraries(dpi_tests PRIVATE Threads::Threads)
 add_test(NAME dpi_tests COMMAND dpi_tests)
 set_tests_properties(dpi_tests PROPERTIES WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
 
-# For macOS, we might need to link against system libraries later
-if(APPLE)
-    # Add any macOS-specific settings here
 endif()
