@@ -6,6 +6,7 @@
 #include "sni_extractor.h"
 #include "types.h"
 
+#include <algorithm>
 #include <filesystem>
 #include <functional>
 #include <iostream>
