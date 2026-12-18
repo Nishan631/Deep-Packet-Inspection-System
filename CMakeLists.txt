@@ -33,5 +33,3 @@ target_include_directories(dpi_tests PRIVATE ${CMAKE_SOURCE_DIR}/include)
 target_link_libraries(dpi_tests PRIVATE Threads::Threads)
 add_test(NAME dpi_tests COMMAND dpi_tests)
 set_tests_properties(dpi_tests PROPERTIES WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
-
-endif()
