@@ -2,6 +2,7 @@
 #include <sstream>
 #include <iostream>
 #include <algorithm>
+#include <exception>
 #include <mutex>
 
 namespace DPI {
