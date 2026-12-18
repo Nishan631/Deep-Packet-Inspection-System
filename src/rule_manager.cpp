@@ -1,5 +1,4 @@
 #include "rule_manager.h"
-#include <sstream>
 #include <iostream>
 #include <algorithm>
 #include <cctype>
@@ -32,12 +31,10 @@ uint32_t RuleManager::parseIP(const std::string& ip) {
 }
 
 std::string RuleManager::ipToString(uint32_t ip) {
-    std::ostringstream ss;
-    ss << ((ip >> 0) & 0xFF) << "."
-       << ((ip >> 8) & 0xFF) << "."
-       << ((ip >> 16) & 0xFF) << "."
-       << ((ip >> 24) & 0xFF);
-    return ss.str();
+    return std::to_string((ip >> 0) & 0xFF) + "." +
+           std::to_string((ip >> 8) & 0xFF) + "." +
+           std::to_string((ip >> 16) & 0xFF) + "." +
+           std::to_string((ip >> 24) & 0xFF);
 }
 
 void RuleManager::blockIP(uint32_t ip) {
@@ -222,22 +219,22 @@ std::optional<RuleManager::BlockReason> RuleManager::shouldBlock(
     
     // Check IP first (most specific)
     if (isIPBlocked(src_ip)) {
-        return BlockReason{BlockReason::IP, ipToString(src_ip)};
+        return BlockReason{BlockReason::Type::Ip, ipToString(src_ip)};
     }
     
     // Check port
     if (isPortBlocked(dst_port)) {
-        return BlockReason{BlockReason::PORT, std::to_string(dst_port)};
+        return BlockReason{BlockReason::Type::Port, std::to_string(dst_port)};
     }
     
     // Check app
     if (isAppBlocked(app)) {
-        return BlockReason{BlockReason::APP, appTypeToString(app)};
+        return BlockReason{BlockReason::Type::App, appTypeToString(app)};
     }
     
     // Check domain
     if (!domain.empty() && isDomainBlocked(domain)) {
-        return BlockReason{BlockReason::DOMAIN, domain};
+        return BlockReason{BlockReason::Type::Domain, domain};
     }
     
     return std::nullopt;
